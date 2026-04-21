@@ -1,0 +1,42 @@
+// SPAWNS ANGLE MOTORCYCLE
+// PRESS "1" KEY TO SPAWN
+// Character will be inside the vehicle as it spawns
+
+// YOU DON'T HAVE TO RELOAD THE ENTIRE GAME, just LOAD THE SAVE AFTER COMPILING THE MOD AGAIN !!!
+{$CLEO .cs}
+
+0000:
+
+:START
+wait 0
+
+// Check if player is defined
+if
+   Player.Defined($PLAYER_CHAR)
+then
+
+    // If key 1 is pressed
+    if
+       0AB0:   key_pressed 0x31 // "1" key
+    then
+
+        // Load model (411 = Infernus)
+        0247: load_model #ANGEL
+        038B: load_requested_models
+
+        // Get player coordinates
+        00A0: store_actor $PLAYER_ACTOR position_to 0@ 1@ 2@
+
+        // Create car slightly ahead
+        00A5: 3@ = create_car #ANGEL at 0@ 1@ 2@
+
+        // Put player in car
+        036A: put_actor $PLAYER_ACTOR in_car 3@
+
+        // Release model
+        0249: release_model #ANGEL
+
+    end
+end
+wait 400
+jump @START
